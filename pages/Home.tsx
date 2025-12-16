@@ -1,39 +1,97 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Box, Cpu, Workflow, BarChart3, Globe, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Box, Cpu, Workflow, BarChart3, Globe, ShieldCheck, Zap, Activity, CheckCircle2 } from 'lucide-react';
 import { Button, Card, SectionHeader, FadeIn } from '../components/UI';
 
 export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section className="min-h-[85vh] flex items-center justify-center px-6 relative">
-        <div className="max-w-5xl mx-auto text-center z-10">
+      <section className="min-h-screen flex flex-col items-center justify-center px-6 relative pt-20 pb-12">
+        <div className="max-w-6xl mx-auto text-center z-10 flex flex-col items-center">
           <FadeIn>
-            <span className="inline-block py-1 px-3 rounded-full bg-white border border-gray-200 text-xs font-semibold tracking-wider text-gray-500 mb-8 shadow-sm">
-              BUILT ON THE EDGE OF POSSIBILITY
-            </span>
+            <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white border border-gray-100 shadow-sm mb-10 transition-transform hover:scale-105 duration-500">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span className="text-[11px] font-semibold tracking-widest uppercase text-gray-400">
+                Built on the edge of possibility
+              </span>
+            </div>
           </FadeIn>
+          
           <FadeIn delay={100}>
-            <h1 className="text-5xl md:text-7xl font-medium tracking-tight text-gray-900 mb-8 leading-[1.1]">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight text-gray-900 mb-8 leading-[1.05]">
               We build systems that <br className="hidden md:block" />
-              <span className="text-gray-400">actually work for you.</span>
+              <span className="text-gray-300">actually</span> work for you.
             </h1>
           </FadeIn>
+          
           <FadeIn delay={200}>
-            <p className="text-xl text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Move beyond demos. Edgevix engineers robust, scalable digital infrastructures tailored for execution, reliability, and long-term value.
+            <p className="text-xl md:text-2xl text-gray-500 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
+              Move beyond the prototype. We deliver silent, consistent execution layers designed to run your business without friction.
             </p>
           </FadeIn>
+          
           <FadeIn delay={300}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-5 mb-24">
               <Link to="/contact">
-                <Button variant="primary" withArrow>Start a Project</Button>
+                <Button variant="primary" withArrow className="!px-8 !py-4 text-base shadow-btn-primary">Start a Project</Button>
               </Link>
               <Link to="/services">
-                <Button variant="secondary">Explore Services</Button>
+                <Button variant="secondary" className="!px-8 !py-4 text-base">Explore Services</Button>
               </Link>
             </div>
+          </FadeIn>
+
+          {/* Visual Anchor - Minimal System Status Panel */}
+          <FadeIn delay={400} className="w-full max-w-3xl mx-auto">
+             <div className="relative group cursor-default">
+                <div className="bg-white/90 backdrop-blur-xl rounded-2xl border border-gray-200/60 shadow-card-depth p-2 flex items-center justify-between gap-4 md:gap-8 overflow-hidden transition-all duration-700 hover:shadow-card-depth-hover hover:-translate-y-1">
+                   
+                   {/* Status Node 1 */}
+                   <div className="flex items-center gap-4 px-6 py-4 rounded-xl flex-1 min-w-[140px]">
+                      <div className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400 shadow-sm">
+                         <Activity size={18} strokeWidth={1.5} />
+                      </div>
+                      <div className="text-left">
+                         <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Status</div>
+                         <div className="text-sm font-semibold text-gray-900 flex items-center gap-2">
+                            Operational
+                         </div>
+                      </div>
+                   </div>
+
+                   {/* Divider */}
+                   <div className="w-px h-12 bg-gray-100 hidden sm:block"></div>
+
+                   {/* Status Node 2 */}
+                   <div className="flex items-center gap-4 px-6 py-4 rounded-xl flex-1 min-w-[140px] hidden sm:flex">
+                       <div className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400 shadow-sm">
+                         <Zap size={18} strokeWidth={1.5} />
+                      </div>
+                      <div className="text-left">
+                         <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Latency</div>
+                         <div className="text-sm font-semibold text-gray-900">12ms <span className="text-gray-300 font-normal">avg</span></div>
+                      </div>
+                   </div>
+
+                   {/* Divider */}
+                   <div className="w-px h-12 bg-gray-100 hidden md:block"></div>
+
+                   {/* Status Node 3 */}
+                   <div className="flex items-center gap-4 px-6 py-4 rounded-xl flex-1 min-w-[140px] hidden md:flex">
+                       <div className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400 shadow-sm">
+                         <CheckCircle2 size={18} strokeWidth={1.5} />
+                      </div>
+                      <div className="text-left">
+                         <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Uptime</div>
+                         <div className="text-sm font-semibold text-gray-900">99.99%</div>
+                      </div>
+                   </div>
+                </div>
+                
+                {/* Glow effect */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[50%] bg-gray-200/50 rounded-full blur-3xl -z-10 opacity-60"></div>
+             </div>
           </FadeIn>
         </div>
       </section>
