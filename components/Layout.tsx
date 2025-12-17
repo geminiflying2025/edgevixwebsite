@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, Layers } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { Button } from './UI';
+import { Logo } from './Logo';
 
 const navItems = [
-  { label: 'Services', path: '/services' },
-  { label: 'Solutions', path: '/solutions' },
+  { label: 'Services / Solutions', path: '/solutions' },
   { label: 'How We Work', path: '/how-we-work' },
   { label: 'About', path: '/about' },
 ];
@@ -37,11 +37,8 @@ const Navbar = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center text-white transition-transform duration-500 group-hover:rotate-180 shadow-md">
-            <Layers size={18} />
-          </div>
-          <span className="text-xl font-medium tracking-tight text-gray-900">Edgevix</span>
+        <Link to="/" className="group">
+          <Logo size="md" showText={true} showSlogan={true} className="transition-transform duration-500 group-hover:scale-105" />
         </Link>
 
         {/* Desktop Nav */}
@@ -102,11 +99,8 @@ const Footer = () => (
     <div className="max-w-7xl mx-auto px-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
         <div className="md:col-span-1">
-          <Link to="/" className="flex items-center gap-2 mb-6">
-            <div className="w-6 h-6 bg-gray-900 rounded-md flex items-center justify-center text-white shadow-md">
-              <Layers size={14} />
-            </div>
-            <span className="text-lg font-medium tracking-tight text-gray-900">Edgevix</span>
+          <Link to="/" className="mb-6 inline-block">
+            <Logo size="sm" showText={true} />
           </Link>
           <p className="text-sm text-gray-500 leading-relaxed">
             Systems built on the edge of possibility. <br />
@@ -124,20 +118,20 @@ const Footer = () => (
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold text-gray-900 mb-6 uppercase tracking-wider">Services</h4>
+          <h4 className="text-sm font-semibold text-gray-900 mb-6 uppercase tracking-wider">What We Build</h4>
           <ul className="space-y-4">
-            <li><Link to="/services" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">System Architecture</Link></li>
-            <li><Link to="/services" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">Workflow Automation</Link></li>
-            <li><Link to="/solutions" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">Enterprise Solutions</Link></li>
+            <li><Link to="/solutions" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">Services / Solutions</Link></li>
+            <li><Link to="/how-we-work" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">How We Work</Link></li>
+            <li><Link to="/about" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">About</Link></li>
           </ul>
         </div>
 
         <div>
           <h4 className="text-sm font-semibold text-gray-900 mb-6 uppercase tracking-wider">Connect</h4>
           <ul className="space-y-4">
-             <li><a href="#" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">LinkedIn</a></li>
-             <li><a href="#" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">Twitter</a></li>
-             <li><a href="mailto:hello@edgevix.com" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">hello@edgevix.com</a></li>
+             <li><span className="text-sm text-gray-400">LinkedIn (Coming soon)</span></li>
+             <li><span className="text-sm text-gray-400">Twitter (Coming soon)</span></li>
+             <li><a href="mailto:contactus@edgevix.com" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">contactus@edgevix.com</a></li>
           </ul>
         </div>
       </div>

@@ -1,89 +1,124 @@
 import React from 'react';
-import { TrendingUp, Truck, Users, Activity } from 'lucide-react';
+import { TrendingUp, Heart, Users, Home } from 'lucide-react';
 import { Card, SectionHeader, FadeIn } from '../components/UI';
+import { Link } from 'react-router-dom';
 
-const solutions = [
+const solutionDomains = [
   {
-    category: "Fintech",
-    title: "High-Frequency Transaction Processing",
     icon: TrendingUp,
-    problem: "A growing fintech firm experienced latency issues during market peaks, leading to failed transactions and user churn.",
-    approach: "We re-architected their event loop and database sharding strategy, implementing a message queue system to decouple processing.",
-    outcome: "99.99% uptime during peak loads and a 400% increase in transaction throughput capacity."
+    title: "Investment and fund analysis",
+    description: "Systems that help individuals and families understand investment decisions over time. Track performance, compare options, and maintain clarity as portfolios evolve. Built to support informed decision-making, not to provide advice."
   },
   {
-    category: "Logistics",
-    title: "Real-Time Fleet Intelligence",
-    icon: Truck,
-    problem: "A logistics provider had a 2-hour delay in their data reporting, making real-time route optimization impossible.",
-    approach: "Built a custom edge-computing layer that synchronizes local vehicle data with a central cloud dashboard instantly.",
-    outcome: "Live tracking with <500ms latency, resulting in a 15% reduction in fuel costs across the fleet."
+    icon: Home,
+    title: "Family financial intelligence",
+    description: "Tools for managing household finances, understanding cash flow patterns, and planning across years. Designed to bring transparency to what is happening financially and help families make choices aligned with their priorities."
   },
   {
-    category: "Healthcare",
-    title: "Secure Patient Data Unification",
-    icon: Activity,
-    problem: "Fragmented records across 4 different legacy systems caused administrative errors and compliance risks.",
-    approach: "Developed a secure middleware API layer to normalize data formats and provide a single source of truth without replacing legacy systems entirely.",
-    outcome: "Unified view for clinicians and zero compliance breaches in the following audit cycle."
+    icon: Heart,
+    title: "Health management systems",
+    description: "Systems that organize medical records, track health patterns, and support continuity across providers. Designed to help individuals and families maintain clarity about their health over time. Not medical advice—systems for informed participation."
   },
   {
-    category: "Enterprise",
-    title: "Automated Resource Allocation",
     icon: Users,
-    problem: "Manual scheduling of 500+ specialized contractors was leading to double-bookings and massive overhead.",
-    approach: "Created a constraints-based scheduling engine that automatically matches project requirements with available talent.",
-    outcome: "Scheduling time reduced from 3 days to 4 hours per week."
+    title: "Assisted living and family support",
+    description: "Systems that support families managing care transitions, coordinating support, and maintaining connection across distance or complexity. Built to reduce friction in difficult life stages and preserve what matters."
   }
 ];
 
 export default function Solutions() {
   return (
     <div className="max-w-7xl mx-auto px-6 pb-24">
-       <div className="py-16 md:py-24">
+      {/* Hero Section */}
+      <div className="py-16 md:py-24">
         <FadeIn>
           <SectionHeader
-            title="Real-World Solutions"
-            subtitle="Concrete examples of how we apply systems thinking to complex operational challenges."
+            title="Services / Solutions"
+            subtitle="We design, build, and operate systems that help individuals and families manage complexity across time. These systems support decision-making in areas that matter: finances, health, care, and continuity."
           />
         </FadeIn>
       </div>
 
-      <div className="space-y-12">
-        {solutions.map((item, index) => (
-          <FadeIn key={index} delay={index * 100}>
-            <Card className="p-0 overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-                <div className="lg:col-span-4 bg-gray-50/50 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-gray-100 flex flex-col justify-center">
-                  <div className="flex items-center gap-3 text-gray-400 text-sm font-medium uppercase tracking-wider mb-4">
-                    <item.icon size={16} />
-                    {item.category}
-                  </div>
-                  <h3 className="text-2xl font-medium text-gray-900 leading-tight">
-                    {item.title}
-                  </h3>
+      {/* Four Solution Domains */}
+      <div className="mb-32">
+        <FadeIn>
+          <h2 className="text-2xl font-medium text-gray-900 mb-12">What we build</h2>
+        </FadeIn>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {solutionDomains.map((domain, index) => (
+            <FadeIn key={index} delay={index * 100}>
+              <Card className="h-full">
+                <div className="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center mb-6 text-gray-900 shadow-sm border border-gray-100">
+                  <domain.icon size={24} strokeWidth={1.5} />
                 </div>
-                <div className="lg:col-span-8 p-8 md:p-10">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-900 mb-2">The Problem</h4>
-                      <p className="text-sm text-gray-500 leading-relaxed">{item.problem}</p>
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-900 mb-2">Our Approach</h4>
-                      <p className="text-sm text-gray-500 leading-relaxed">{item.approach}</p>
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-900 mb-2">The Outcome</h4>
-                      <p className="text-sm text-gray-500 leading-relaxed">{item.outcome}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Card>
-          </FadeIn>
-        ))}
+                <h3 className="text-xl font-medium text-gray-900 mb-4">{domain.title}</h3>
+                <p className="text-gray-500 leading-relaxed">{domain.description}</p>
+              </Card>
+            </FadeIn>
+          ))}
+        </div>
       </div>
+
+      {/* How Systems Evolve */}
+      <div className="mb-32">
+        <FadeIn>
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl font-medium text-gray-900 mb-6 text-center">How these systems evolve</h2>
+            <p className="text-lg text-gray-500 leading-relaxed text-center mb-12">
+              Some systems begin through close collaboration—designed with specific needs in mind. Over time, certain systems are refined and operated directly by Edgevix as long-term solutions. This is not a split between services and products. It is a natural progression of the same work.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <FadeIn delay={100}>
+                <div className="text-center p-8 bg-gray-50/50 rounded-2xl">
+                  <h3 className="text-lg font-medium text-gray-900 mb-3">Built in collaboration</h3>
+                  <p className="text-gray-500 leading-relaxed">
+                    Systems designed alongside individuals, families, or organizations. Custom-built to fit specific contexts and constraints.
+                  </p>
+                </div>
+              </FadeIn>
+
+              <FadeIn delay={200}>
+                <div className="text-center p-8 bg-gray-50/50 rounded-2xl">
+                  <h3 className="text-lg font-medium text-gray-900 mb-3">Operated long-term</h3>
+                  <p className="text-gray-500 leading-relaxed">
+                    Systems we choose to run and maintain directly. Refined through sustained use and operated as platforms or products.
+                  </p>
+                </div>
+              </FadeIn>
+            </div>
+          </div>
+        </FadeIn>
+      </div>
+
+      {/* Organizational Scale */}
+      <div className="mb-32">
+        <FadeIn>
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-2xl font-medium text-gray-900 mb-6">At organizational scale</h2>
+            <p className="text-lg text-gray-500 leading-relaxed mb-8">
+              When these systems need to operate at larger scale or higher complexity, we extend the same approach to organizations. The work remains focused on clarity, stability, and long-term operation. This includes system design, custom development, and sustained maintenance.
+            </p>
+            <Link 
+              to="/contact" 
+              className="text-gray-900 font-medium inline-flex items-center gap-2 hover:gap-3 transition-all"
+            >
+              Discuss a project
+              <span>→</span>
+            </Link>
+          </div>
+        </FadeIn>
+      </div>
+
+      {/* Final Note */}
+      <FadeIn>
+        <div className="bg-white rounded-3xl p-8 md:p-12 border border-gray-100 shadow-soft text-center max-w-3xl mx-auto">
+          <p className="text-gray-500 leading-relaxed">
+            These systems are not quick fixes or temporary tools. They are designed to remain useful and maintainable over years. If you're interested in understanding more about how we work or what we're building, we're available to talk.
+          </p>
+        </div>
+      </FadeIn>
     </div>
   );
 }

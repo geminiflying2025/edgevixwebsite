@@ -52,7 +52,7 @@ export const SectionHeader: React.FC<{
   <div className={`mb-16 ${alignment === 'center' ? 'text-center' : 'text-left'} ${className}`}>
     <h2 className="text-3xl md:text-4xl font-medium text-gray-900 tracking-tight mb-4">{title}</h2>
     {subtitle && (
-      <p className="text-lg text-gray-500 max-w-2xl leading-relaxed mx-auto lg:mx-0">
+      <p className={`text-lg text-gray-500 max-w-2xl leading-relaxed ${alignment === 'center' ? 'mx-auto' : 'mx-auto lg:mx-0'}`}>
         {subtitle}
       </p>
     )}
