@@ -138,8 +138,8 @@ const Footer = () => (
       <div className="mt-20 pt-8 border-t border-gray-50 flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="text-xs text-gray-400">© {new Date().getFullYear()} Edgevix Systems. All rights reserved.</p>
         <div className="flex gap-6">
-          <span className="text-xs text-gray-400 cursor-pointer hover:text-gray-600">Privacy Policy</span>
-          <span className="text-xs text-gray-400 cursor-pointer hover:text-gray-600">Terms of Service</span>
+          <a href="/privacy" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">Privacy Policy</a>
+          <a href="/support" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">Support</a>
         </div>
       </div>
     </div>
