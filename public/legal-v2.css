@@ -1,0 +1,219 @@
+:root {
+  color-scheme: light;
+  --background: #fff;
+  --ink: #101839;
+  --copy: #53607a;
+  --accent: #105af4;
+  --rule: #dae2ef;
+  --outline: #aab6c9;
+  --panel: linear-gradient(115deg, #f3f7ff, #e5f0ff 65%, #dcebff);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #080e1b;
+  --ink: #f3faff;
+  --copy: #b1c0d5;
+  --accent: #76daff;
+  --rule: #2a394d;
+  --outline: #64748a;
+  --panel: linear-gradient(115deg, #111e32, #132941 65%, #103252);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: auto;
+  width: min(88%, 1264px);
+  background: var(--background);
+  color: var(--ink);
+  font-family: Arial, system-ui, sans-serif;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+h1, h2, p, ul { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover, [aria-current] { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.brand, .brand img { display: block; }
+.brand img { height: 44px; width: auto; }
+.dark-mark, html[data-theme='dark'] .light-mark { display: none; }
+html[data-theme='dark'] .dark-mark { display: block; }
+
+/* Navigation */
+header { border-bottom: 1px solid var(--rule); }
+header nav, #menu, .identity, footer nav {
+  display: flex;
+  align-items: center;
+}
+header nav { min-height: 94px; }
+header button { display: none; }
+#menu {
+  flex: 1;
+  justify-content: center;
+  gap: clamp(22px, 3vw, 43px);
+  padding-left: 0;
+  margin-left: clamp(30px, 15vw, 240px);
+  font-weight: 500;
+}
+#menu > a { padding-block: 13px; }
+#menu .contact {
+  margin-left: auto;
+  padding: 12px 18px;
+  border: 1px solid var(--outline);
+  border-radius: 30px;
+  font-size: .94rem;
+  font-weight: 600;
+}
+#menu .contact:hover { border-color: currentColor; }
+a span { font-size: 1.15em; margin-left: .5em; line-height: 1; }
+
+/* Page content */
+main {
+  color: var(--copy);
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.65;
+  padding-bottom: clamp(48px, 6vw, 88px);
+}
+.intro {
+  padding-block: clamp(56px, 7vw, 100px) clamp(40px, 5vw, 72px);
+  font-size: clamp(1.125rem, 1.65vw, 1.45rem);
+  line-height: 1.45;
+  max-width: 70ch;
+}
+.intro p:first-child {
+  color: var(--accent);
+  text-transform: uppercase;
+  font: 500 .8125rem/1.4 ui-monospace, monospace;
+  letter-spacing: .1em;
+}
+h1, h2 { color: var(--ink); text-wrap: balance; }
+h1 {
+  font-size: clamp(2.5rem, 5.55vw, 5rem);
+  line-height: 1.07;
+  letter-spacing: -.055em;
+  margin: .32em 0;
+}
+.date { margin-bottom: 1.25rem; font-size: .95rem; }
+h2 {
+  font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+section, .checklist {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  gap: 6%;
+  padding-block: clamp(30px, 3.2vw, 48px);
+}
+section { border-top: 1px solid var(--rule); }
+section:last-child, .checklist { padding-bottom: 0; }
+ul { padding-left: 1.15em; }
+li + li { margin-top: .45em; }
+li::marker { color: var(--accent); }
+main a, .email { color: var(--accent); font-weight: 600; }
+main a:hover, .email:hover { text-decoration: underline; text-underline-offset: .2em; }
+.channels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.channels > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  padding: clamp(28px, 3.5vw, 50px);
+  background: var(--panel);
+  border-radius: 30px;
+}
+.channels a { align-self: flex-start; margin-top: auto; }
+.channels a::after { content: " ↗" / ""; }
+
+/* Footer */
+footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "brand links email" "copyright copyright top";
+  align-items: center;
+  gap: 22px;
+  font-size: .94rem;
+  border-top: 1px solid var(--rule);
+  padding-block: 34px;
+}
+.identity { grid-area: brand; gap: 28px; }
+.identity img { height: 40px; }
+footer nav {
+  grid-area: links;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px, 2vw, 32px);
+}
+footer nav a, .top { padding-block: 10px; }
+footer .contact { display: none; }
+.email { grid-area: email; font-size: 1rem; }
+small, .top, .identity span { color: var(--copy); font-size: .875rem; }
+small { grid-area: copyright; }
+.top { grid-area: top; justify-self: end; }
+
+@media (max-width: 1100px) {
+  #menu { margin-left: 5vw; }
+  .identity span { display: none; }
+}
+
+@media (max-width: 850px) {
+  body { width: 89%; }
+  header nav { min-height: 68px; flex-wrap: wrap; justify-content: space-between; }
+  .brand img { height: 33px; }
+  header button:not([hidden]) {
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    margin-right: -9px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  header button::before, header button::after {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+  }
+  button[aria-expanded="true"]::before { transform: translateY(4px) rotate(45deg); }
+  button[aria-expanded="true"]::after { transform: translateY(-4px) rotate(-45deg); }
+  button:not([hidden])[aria-expanded="false"] + #menu { display: none; }
+  #menu {
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding-block: 8px 20px;
+  }
+  #menu .contact { margin: 10px 0 0; align-self: flex-start; }
+  .intro { padding-block: 42px 36px; }
+  .intro p:first-child { font-size: .7rem; }
+  h1 { font-size: clamp(2.2rem, 10.5vw, 3.6rem); margin: .45em 0; }
+  section, .checklist, .channels { grid-template-columns: 1fr; gap: 16px; }
+  .channels > div { border-radius: 24px; padding: 24px; }
+  footer {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand contact" "email email" "links links" "copyright copyright";
+    gap: 14px;
+    padding-block: 28px;
+    font-size: .875rem;
+  }
+  footer .contact { display: block; padding-block: 12px; font-weight: 600; }
+  footer nav { justify-content: flex-start; column-gap: 22px; color: var(--copy); }
+  footer nav a { padding-block: 12px; }
+  .top, .email span { display: none; }
+  small { font-size: .8rem; }
+}
+
+@media (max-width: 320px) {
+  .brand img { height: 28px; }
+  .channels > div { padding: 18px; }
+}

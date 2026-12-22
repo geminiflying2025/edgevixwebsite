@@ -1,50 +1,60 @@
-import React from 'react';
-import { Card, SectionHeader, FadeIn } from '../components/UI';
+import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import './interior.css';
 
 export default function About() {
   return (
-    <div className="max-w-7xl mx-auto px-6 pb-24">
-      <div className="py-16 md:py-24">
-        <FadeIn>
-          <SectionHeader
-            title="Philosophy"
-            subtitle="We are a collective of engineers and systems thinkers dedicated to the art of execution."
-          />
-        </FadeIn>
+    <div className="wrap inner-page">
+      <header className="inner-intro">
+        <div>
+          <p className="eyebrow"><MapPin size={15} aria-hidden="true" /> Hong Kong</p>
+          <h1>About <span>Edgevix.</span></h1>
+        </div>
+        <p className="inner-lead">
+          Edgevix Technology Limited is a software company based in Kwun Tong, Hong Kong.
+          We build our own web apps and develop custom software for teams.
+        </p>
+      </header>
+      <section className="inner-origin">
+        <div>
+          <p className="eyebrow">Our name</p>
+          <h2>Built on the edge<br />of possibility.</h2>
+        </div>
+        <div>
+          <p>
+            Edgevix brings together <em>edge</em>, the limit of what technology can do,
+            and <em>vis</em>, the Latin word for strength.
+          </p>
+          <p>
+            For our engineers, the test of an idea is how well it works in daily use.
+            A successful automation might save someone from copying the same information
+            into three different systems every morning.
+          </p>
+        </div>
+      </section>
+      <div className="inner-columns">
+        <section>
+          <h2>Quiet confidence</h2>
+          <p>
+            We write clear code and document the decisions behind it so the people
+            maintaining a system can understand how it works.
+          </p>
+        </section>
+        <section>
+          <h2>Long-term thinking</h2>
+          <p>
+            People change jobs, workflows evolve, and the tools around a system change.
+            We design software that teams can keep adapting over the years.
+          </p>
+        </section>
       </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24">
-        <FadeIn delay={100}>
-          <div className="prose prose-lg prose-gray">
-            <h3 className="text-2xl font-medium text-gray-900 mb-6">The Meaning of Edgevix</h3>
-            <p className="text-gray-500 mb-6 leading-relaxed">
-              The name "Edgevix" is derived from two concepts: "Edge" representing the frontier of technical possibility, and "Vis" (Latin for force or strength).
-            </p>
-            <p className="text-gray-500 mb-6 leading-relaxed">
-              We believe that true innovation happens not in the flashy demos, but at the edge where complex systems meet the real world. That is where friction occurs, and that is where we thrive.
-            </p>
-            <p className="text-gray-500 leading-relaxed">
-              Our slogan, <strong>"Built on the edge of possibility,"</strong> is not about hype. It is about taking the most advanced tools available—automation, data synthesis, distributed computing—and tempering them into reliable, workaday tools that drive your business forward.
-            </p>
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={200}>
-          <div className="grid grid-cols-1 gap-6">
-            <Card className="bg-gray-900 text-white border-none shadow-xl">
-              <h4 className="text-xl font-medium mb-3">Quiet Confidence</h4>
-              <p className="text-gray-400">
-                We let our work speak. We prioritize clean code, documentation, and stability over marketing buzzwords.
-              </p>
-            </Card>
-            <Card>
-              <h4 className="text-xl font-medium text-gray-900 mb-3">Long-Term Thinking</h4>
-              <p className="text-gray-500">
-                We don't build quick fixes. We build foundations that you can build upon for the next decade.
-              </p>
-            </Card>
-          </div>
-        </FadeIn>
+      <div className="inner-actions">
+        <Link className="button button-primary" to="/how-we-work">
+          How we work <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+        <Link className="inner-link" to="/contact">
+          Contact us <ArrowUpRight size={18} aria-hidden="true" />
+        </Link>
       </div>
     </div>
   );

@@ -4,126 +4,134 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Edgevix Privacy Policy</title>
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      body { font-family: Inter, system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
-      .nav-link { color: #6b7280; transition: color 180ms ease; }
-      .nav-link:hover { color: #111827; }
-      .ghost-link { color: #9ca3af; transition: color 180ms ease; }
-      .ghost-link:hover { color: #4b5563; }
-    </style>
+    <link rel="icon" type="image/png" href="/brand/glass-64.png" />
+    <script>
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme() {
+        let saved;
+        try { saved = localStorage.getItem('edgevix-theme'); } catch {}
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+          ? saved : systemTheme.matches ? 'dark' : 'light';
+      }
+      applyTheme();
+      systemTheme.addEventListener('change', applyTheme);
+      window.addEventListener('pageshow', applyTheme);
+      window.addEventListener('storage', applyTheme);
+    </script>
+    <link rel="stylesheet" href="/legal-v2.css" />
   </head>
-  <body>
-    <div class="min-h-screen bg-slate-50">
-      <header class="border-b border-slate-200/70 bg-white/90 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="/" class="flex items-center gap-3">
-            <img src="/logo.png" alt="Edgevix" class="h-10 w-auto" />
-            <span class="hidden text-sm font-light tracking-wide text-slate-400 lg:inline">Built on the edge of possibility</span>
-          </a>
-          <nav class="hidden items-center gap-8 md:flex">
-            <a href="/#/solutions" class="nav-link text-sm font-medium">Services / Solutions</a>
-            <a href="/#/how-we-work" class="nav-link text-sm font-medium">How We Work</a>
-            <a href="/#/about" class="nav-link text-sm font-medium">About</a>
-          </nav>
-          <div class="flex items-center gap-3">
-            <a href="/support/" class="hidden rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 shadow-sm transition hover:border-slate-300 md:inline-flex">Support</a>
-            <a href="/#/contact" class="inline-flex rounded-full bg-gradient-to-b from-gray-800 to-gray-900 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-slate-900/20">Contact Us</a>
-          </div>
+  <body id="top">
+    <header>
+      <nav aria-label="Main">
+        <a class="brand" href="/" aria-label="Edgevix home">
+          <picture class="light-mark">
+            <source media="(max-width: 850px)" srcset="/brand/short.png" />
+            <img src="/brand/signature.png" alt="Edgevix" />
+          </picture>
+          <picture class="dark-mark">
+            <source media="(max-width: 850px)" srcset="/brand/short-dark.png" />
+            <img src="/brand/signature-dark.png" alt="Edgevix" />
+          </picture>
+        </a>
+        <button hidden aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+        <div id="menu">
+          <a href="/#/products">Products &amp; Labs</a>
+          <a href="/#/services">Services</a>
+          <a href="/#/about">About</a>
+          <a href="/support/">Support</a>
+          <a class="contact" href="/#/contact">Contact us <span aria-hidden="true">↗</span></a>
         </div>
-      </header>
-      <main class="mx-auto max-w-7xl px-6 py-10 md:py-14">
-        <div class="mb-10 max-w-4xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Privacy</p>
-          <h1 class="mt-3 text-4xl font-semibold tracking-tight text-slate-950">Edgevix Privacy Policy</h1>
-          <p class="mt-4 text-base leading-7 text-slate-600">Last updated: 2026-03-24</p>
-          <p class="mt-4 max-w-3xl text-lg leading-8 text-slate-700">This page describes how Edgevix products handle reminder content, account metadata, access keys, and device-local notification data. It currently covers Beacon, and may expand into a product index as Edgevix releases additional products.</p>
-        </div>
+      </nav>
+    </header>
+    <script>
+      const toggle = document.querySelector('header button');
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus();
+        }
+      });
+    </script>
 
-        <div class="space-y-10 rounded-[2rem] border border-slate-200 bg-white px-6 py-8 shadow-sm md:px-10 md:py-10">
-          <section>
-            <h2 class="text-xl font-semibold text-slate-950">1. Overview</h2>
-            <p class="mt-3 leading-7 text-slate-700">Edgevix builds software systems intended to stay useful over time. Beacon, our current reminder product, is designed to work locally first, with optional cloud features for session access and agent-created reminders.</p>
-          </section>
-          <section>
-            <h2 class="text-xl font-semibold text-slate-950">2. Data We Process</h2>
-            <ul class="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
-              <li>Reminder titles, notes, and result summaries created by the user</li>
-              <li>Reminder content written by user-authorized AI agents or external systems</li>
-              <li>Reminder metadata such as due time, anchor time zone, reminder mode, status, and occurrence timing</li>
-              <li>Access key metadata including key name, permission, creation time, and last used time</li>
-              <li>Lightweight session data used to access optional cloud features</li>
-            </ul>
-          </section>
-          <section>
-            <h2 class="text-xl font-semibold text-slate-950">3. Local-First Behavior</h2>
-            <p class="mt-3 leading-7 text-slate-700">Core reminder data can be stored locally on the device so reminders continue to work without a network connection. Local notification scheduling depends on on-device storage and the notification permission granted by the user.</p>
-          </section>
-          <section>
-            <h2 class="text-xl font-semibold text-slate-950">4. Cloud Features</h2>
-            <p class="mt-3 leading-7 text-slate-700">When a user enables cloud features, Edgevix may store account profile information, session records, access key metadata, remotely created reminders, and reminder occurrence rows used for sync and server-side state.</p>
-          </section>
-          <section>
-            <h2 class="text-xl font-semibold text-slate-950">5. AI Agents and External Systems</h2>
-            <p class="mt-3 leading-7 text-slate-700">Beacon can accept reminder writes from user-authorized AI agents and external systems. These systems authenticate using access keys created by the user. Edgevix does not independently decide which reminders should exist; it only stores and displays reminders the user or authorized systems choose to create.</p>
-          </section>
-          <section>
-            <h2 class="text-xl font-semibold text-slate-950">6. Security and Keys</h2>
-            <p class="mt-3 leading-7 text-slate-700">Access keys are shown in full only once when created. Users can delete keys at any time. Deleted keys can no longer be used to access Beacon APIs. Users should treat access keys as secrets and share them only with trusted systems.</p>
-          </section>
-          <section>
-            <h2 class="text-xl font-semibold text-slate-950">7. Notifications</h2>
-            <p class="mt-3 leading-7 text-slate-700">Beacon uses local notifications to surface important reminders. Notification permission is requested from the operating system and can be revoked by the user at any time in device settings.</p>
-          </section>
-          <section>
-            <h2 class="text-xl font-semibold text-slate-950">8. Contact</h2>
-            <p class="mt-3 leading-7 text-slate-700">For support or privacy questions, contact <a class="font-medium text-slate-900 underline underline-offset-4" href="mailto:support@edgevix.com">support@edgevix.com</a> or <a class="font-medium text-slate-900 underline underline-offset-4" href="mailto:privacy@edgevix.com">privacy@edgevix.com</a>.</p>
-          </section>
-        </div>
-      </main>
-      <footer class="mt-20 border-t border-slate-200/70 bg-white py-16">
-        <div class="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-4">
-          <div class="md:col-span-1">
-            <a href="/" class="inline-block"><img src="/logo.png" alt="Edgevix" class="h-8 w-auto" /></a>
-            <p class="mt-5 text-sm leading-7 text-slate-500">Systems built on the edge of possibility. Engineered for clarity, execution, and long-term value.</p>
-          </div>
-          <div>
-            <h4 class="mb-6 text-sm font-semibold uppercase tracking-[0.18em] text-slate-900">Company</h4>
-            <ul class="space-y-4 text-sm">
-              <li><a href="/#/about" class="nav-link">About</a></li>
-              <li><a href="/#/how-we-work" class="nav-link">How We Work</a></li>
-              <li><a href="/#/contact" class="nav-link">Contact</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 class="mb-6 text-sm font-semibold uppercase tracking-[0.18em] text-slate-900">What We Build</h4>
-            <ul class="space-y-4 text-sm">
-              <li><a href="/#/solutions" class="nav-link">Services / Solutions</a></li>
-              <li><a href="/#/how-we-work" class="nav-link">How We Work</a></li>
-              <li><a href="/#/about" class="nav-link">About</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 class="mb-6 text-sm font-semibold uppercase tracking-[0.18em] text-slate-900">Connect</h4>
-            <ul class="space-y-4 text-sm">
-              <li><span class="text-slate-400">LinkedIn (Coming soon)</span></li>
-              <li><span class="text-slate-400">Twitter (Coming soon)</span></li>
-              <li><a href="mailto:contactus@edgevix.com" class="nav-link">contactus@edgevix.com</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="mx-auto mt-16 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-slate-100 px-6 pt-8 md:flex-row">
-          <p class="text-xs text-slate-400">© 2026 Edgevix Systems. All rights reserved.</p>
-          <div class="flex gap-6">
-            <a href="/privacy/" class="ghost-link text-xs">Privacy Policy</a>
-            <a href="/support/" class="ghost-link text-xs">Support</a>
-          </div>
-        </div>
-      </footer>
-    </div>
+    <main>
+      <div class="intro">
+        <p>Privacy</p>
+        <h1>Edgevix Privacy Policy</h1>
+        <p class="date">Last updated: 2026-03-24</p>
+        <p>This page describes how Edgevix products handle reminder content, account metadata, access keys, and device-local notification data. It currently covers Beacon, and may expand into a product index as Edgevix releases additional products.</p>
+      </div>
+
+      <div class="policy">
+        <section>
+          <h2>1. Overview</h2>
+          <p>Edgevix builds software systems intended to stay useful over time. Beacon, our current reminder product, is designed to work locally first, with optional cloud features for session access and agent-created reminders.</p>
+        </section>
+        <section>
+          <h2>2. Data We Process</h2>
+          <ul>
+            <li>Reminder titles, notes, and result summaries created by the user</li>
+            <li>Reminder content written by user-authorized AI agents or external systems</li>
+            <li>Reminder metadata such as due time, anchor time zone, reminder mode, status, and occurrence timing</li>
+            <li>Access key metadata including key name, permission, creation time, and last used time</li>
+            <li>Lightweight session data used to access optional cloud features</li>
+          </ul>
+        </section>
+        <section>
+          <h2>3. Local-First Behavior</h2>
+          <p>Core reminder data can be stored locally on the device so reminders continue to work without a network connection. Local notification scheduling depends on on-device storage and the notification permission granted by the user.</p>
+        </section>
+        <section>
+          <h2>4. Cloud Features</h2>
+          <p>When a user enables cloud features, Edgevix may store account profile information, session records, access key metadata, remotely created reminders, and reminder occurrence rows used for sync and server-side state.</p>
+        </section>
+        <section>
+          <h2>5. AI Agents and External Systems</h2>
+          <p>Beacon can accept reminder writes from user-authorized AI agents and external systems. These systems authenticate using access keys created by the user. Edgevix does not independently decide which reminders should exist; it only stores and displays reminders the user or authorized systems choose to create.</p>
+        </section>
+        <section>
+          <h2>6. Security and Keys</h2>
+          <p>Access keys are shown in full only once when created. Users can delete keys at any time. Deleted keys can no longer be used to access Beacon APIs. Users should treat access keys as secrets and share them only with trusted systems.</p>
+        </section>
+        <section>
+          <h2>7. Notifications</h2>
+          <p>Beacon uses local notifications to surface important reminders. Notification permission is requested from the operating system and can be revoked by the user at any time in device settings.</p>
+        </section>
+        <section>
+          <h2>8. Contact</h2>
+          <p>For support or privacy questions, contact <a href="mailto:support@edgevix.com">support@edgevix.com</a> or <a href="mailto:privacy@edgevix.com">privacy@edgevix.com</a>.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="identity">
+        <a class="brand" href="/" aria-label="Edgevix home">
+          <picture class="light-mark">
+            <source media="(max-width: 850px)" srcset="/brand/short.png" />
+            <img src="/brand/signature.png" alt="Edgevix" />
+          </picture>
+          <picture class="dark-mark">
+            <source media="(max-width: 850px)" srcset="/brand/short-dark.png" />
+            <img src="/brand/signature-dark.png" alt="Edgevix" />
+          </picture>
+        </a>
+        <span>Hong Kong</span>
+      </div>
+      <a class="contact" href="/#/contact">Contact us <span aria-hidden="true">↗</span></a>
+      <a class="email" href="mailto:contactus@edgevix.com">contactus@edgevix.com <span aria-hidden="true">↗</span></a>
+      <nav aria-label="Footer">
+        <a href="/#/about">About</a>
+        <a href="/#/solutions">Solutions</a>
+        <a href="/#/how-we-work">How we work</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/" aria-current="page">Privacy policy</a>
+      </nav>
+      <small>© 2026 Edgevix Technology Limited</small>
+      <a class="top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
   </body>
 </html>

@@ -1,0 +1,148 @@
+.home {
+  --intro-size: min(45vw, 650px);
+  --art: min(43.3vw, 622px);
+  --stage-offset: 0px;
+  --stage-opacity: 1;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 51% 49%;
+  min-height: var(--intro-size);
+  align-items: center;
+}
+.intro-copy { z-index: 2; padding: 60px 0; }
+.intro h1 {
+  margin: 25px 0 24px;
+  font-size: min(5.36vw, 77px);
+  letter-spacing: -.057em;
+  line-height: 1.13;
+}
+.intro h1 span { color: var(--blue); }
+.intro-summary {
+  color: var(--muted);
+  font-size: clamp(19px,1.61vw,23px);
+  line-height: 1.42;
+  max-width: 21em;
+  letter-spacing: -.024em;
+}
+.intro-actions { display: flex; gap: 14px; margin-top: 43px; }
+.display-stand {
+  width: var(--art);
+  max-width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  justify-self: center;
+  align-self: center;
+}
+.display-stand::before, .display-stand::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: -1%;
+}
+.display-stand::before {
+  background-image: linear-gradient(to top, var(--blue) 1px, transparent 1px),
+    linear-gradient(to left, var(--blue) 1px, transparent 1px);
+  background-size: 9.09% 9.09%;
+  mask-image: radial-gradient(ellipse, black 8%, #000b 54%, transparent 74%);
+  opacity: .084;
+}
+.display-stand::after {
+  background: radial-gradient(ellipse at center, #58cefa16, #186eea08 47%, transparent 69%);
+}
+[data-theme="dark"] .display-stand::after {
+  background: radial-gradient(ellipse at center, #0c53cb44, #0040b828 42%, transparent 70%);
+}
+[data-theme="dark"] .display-stand::before { opacity: .15; }
+.glass-stage { position: absolute; inset: 0; z-index: 3; touch-action: pan-y; }
+.glass-stage canvas, .glass-stage img { width: 100%; height: 100%; position: absolute; inset: 0; }
+.glass-stage img { transform: scale(.89); filter: drop-shadow(0 24px 17px #0077f41c); }
+.glass-stage canvas { visibility: hidden; }
+.glass-stage.rendered { cursor: grab; }
+.glass-stage.rendered:active { cursor: grabbing; }
+.glass-stage.rendered canvas { visibility: visible; }
+.glass-stage.rendered img { visibility: hidden; }
+.motion-control {
+  position: absolute; bottom: 6%; right: 1%; z-index: 4;
+  height: 37px; width: 37px; display: grid; place-items: center;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+.motion-control:hover { border-color: var(--blue); color: var(--blue); }
+.motion-control svg { width: 15px; }
+.catalog {
+  position: relative; display: grid; grid-template-columns: 51% 49%; overflow: hidden;
+  border-radius: 30px; align-items: center;
+  background: linear-gradient(112deg, #f3f7ff, #e6f0ff 46%, #d9e9ff);
+}
+[data-theme="dark"] .catalog { background: linear-gradient(110deg,#101e36,#0b2453); box-shadow: inset 0 0 0 1px var(--line); }
+.catalog-copy { padding: clamp(43px,4.2vw,63px); padding-right: 0; position: relative; z-index: 1; }
+.home h2 { font-size: clamp(32px,3.2vw,46px); margin: 23px 0 0; }
+.home-detail {
+  margin-top: 20px;
+  font-size: clamp(17px,1.48vw,21px);
+  line-height: 1.49;
+  letter-spacing: -.02em;
+  color: var(--muted);
+  max-width: 21em;
+}
+.home .text-link { margin-top: 36px; }
+.home-service { display: grid; grid-template-columns: 56% 44%; padding: 83px 0 92px; }
+.home-service h2 { font-size: clamp(32px,2.98vw,43px); }
+.home-service .home-detail { margin: 0; max-width: 25em; }
+.home-service .text-link { margin-top: 27px; }
+.orbit {
+  width: 100%; aspect-ratio: 1.8; position: relative; align-self: center;
+  container-type: inline-size; pointer-events: none;
+}
+.orbit::before {
+  content: ''; width: 144%; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  aspect-ratio: 1; border-radius: 50%; opacity: .22;
+  background: repeating-radial-gradient(closest-side, transparent 0 calc(15% - 1px), #73a3f9 15%, transparent calc(15% + 1px));
+  mask-image: radial-gradient(closest-side, #000 50%, transparent);
+}
+.tile {
+  position: absolute; display: grid; place-items: center; color: #1059e9;
+  border: 1.5px solid #fff; border-radius: 26%; aspect-ratio: 1;
+  background: linear-gradient(130deg, white 10%, #f0f6ff);
+  box-shadow: 0 1cqw .2cqw #bed3f4,0 3cqw 6cqw #244b9430, inset 0 0 2cqw white;
+}
+.tile svg { width: 55%; height: 55%; stroke-width: 1.6; }
+.web-tile { left: 9%; top: 39%; width: 21%; transform: rotate(-15deg); }
+.game-tile {
+  left: 34.5%; top: 22%; width: 31%; transform: rotate(-6deg);
+  color: #fff; border-color: #b0ddff; opacity: var(--stage-opacity);
+  background: linear-gradient(155deg,#55c1ff, #1365fa 50%, #163ee7);
+  box-shadow: 0 1cqw .15cqw #153be7,0 3cqw 6cqw #244b9438, inset 0 0 2cqw #fff4;
+}
+.lab-tile { top: 22%; left: 70%; width: 19%; transform: rotate(14deg); }
+@media (max-width: 1040px) {
+  .intro-actions { gap: 10px; margin-top: 30px; }
+  .intro-actions .button { font-size: .94rem; min-height: 49px; padding-inline: 15px; gap: 10px; }
+  .intro h1 { margin-block: 18px; }
+  .intro-summary { font-size: 18px; }
+  .home-service { padding-block: 64px; }
+  .home-service h2 { max-width: 12em; }
+}
+@media (max-width: 800px) {
+  .intro { display: flex; flex-direction: column; align-items: start; }
+  .intro-copy { padding: 44px 0 0; }
+  .intro h1 { font-size: min(10.24vw,61px); margin-block: 15px 17px; }
+  .intro-summary { font-size: clamp(17px,3.6vw,20px); }
+  .intro-actions { margin-top: 25px; }
+  .intro-actions .button { min-height: 48px; font-size: clamp(12px,3.67vw,16px); gap: 2vw; padding-inline: min(3.6vw,19px); }
+  .display-stand { width: min(90vw,440px); margin: 19px auto 26px; }
+  .catalog, .home-service { grid-template-columns: 100%; }
+  .catalog { border-radius: 23px; }
+  .catalog-copy { padding: 32px 25px 8px; }
+  .home h2 { font-size: clamp(26px,7.65vw,36px); margin-top: 15px; }
+  .home-detail { font-size: 1rem; margin-top: 14px; }
+  .home .text-link { margin-top: 22px; font-size: .98rem; }
+  .orbit { width: min(100%,460px); margin: 9px auto 12px; }
+  .home-service { padding-block: 46px 54px; gap: 18px; }
+}
+@media (max-width: 380px) {
+  .intro-actions { gap: 7px; }
+  .intro-actions .button { padding-inline: 10px; gap: 6px; }
+  .catalog-copy { padding-inline: 20px; }
+}

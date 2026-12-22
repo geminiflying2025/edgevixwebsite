@@ -1,165 +1,143 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight } from 'lucide-react';
-import { Button } from './UI';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ArrowUp, ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { Logo } from './Logo';
 
-const navItems = [
-  { label: 'Services / Solutions', path: '/solutions' },
-  { label: 'How We Work', path: '/how-we-work' },
-  { label: 'About', path: '/about' },
+const links = [
+  ['/products', 'Products & Labs'],
+  ['/services', 'Services'],
+  ['/about', 'About'],
 ];
 
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
-
+function useTheme() {
+  const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark');
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    const followSystem = () => {
+      try {
+        if (localStorage.getItem('edgevix-theme')) return;
+      } catch {
+        /* No storage */
+      }
+      setDark(media.matches);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    media.addEventListener('change', followSystem);
+    return () => media.removeEventListener('change', followSystem);
   }, []);
-
-  // Close mobile menu on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location]);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }, [dark]);
+  function toggle() {
+    try {
+      localStorage.setItem('edgevix-theme', dark ? 'light' : 'dark');
+    } catch {
+      /* Current tab only */
+    }
+    setDark(!dark);
+  }
+  return { dark, toggle };
+}
+
+export function Layout({ children }: { children: ReactNode }) {
+  const { dark, toggle } = useTheme();
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function closeOutside(event: PointerEvent) {
+      if (event.target instanceof Element && !event.target.closest('.masthead')) setOpen(false);
+    }
+    document.addEventListener('pointerdown', closeOutside);
+    navigation.current?.querySelector('a')?.focus({ preventScroll: true });
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
+  const { pathname } = useLocation();
+  useEffect(() => setOpen(false), [pathname]);
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  const top = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+    document.querySelector('main')?.focus({ preventScroll: true });
+  };
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
-        scrolled
-          ? 'bg-white/80 backdrop-blur-md border-gray-200/50 py-4'
-          : 'bg-transparent border-transparent py-6'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link to="/" className="group">
-          <Logo size="md" showText={true} showSlogan={true} className="transition-transform duration-500 group-hover:scale-105" />
-        </Link>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`text-sm font-medium transition-colors duration-300 ${
-                location.pathname === item.path ? 'text-gray-900' : 'text-gray-500 hover:text-gray-900'
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-
-        <div className="hidden md:flex items-center">
-           <Link to="/contact">
-            <Button variant="primary" className="!py-2.5 !px-5 text-sm">Contact Us</Button>
-           </Link>
-        </div>
-
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden text-gray-900"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          {mobileMenuOpen ? <X /> : <Menu />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <div
-        className={`md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-100 p-6 flex flex-col gap-4 transition-all duration-300 origin-top shadow-xl ${
-          mobileMenuOpen ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0 pointer-events-none'
-        }`}
+    <>
+      <header
+        className="masthead"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' && open) {
+            setOpen(false);
+            trigger.current?.focus();
+          }
+        }}
+        onBlur={(e) => {
+          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+        }}
       >
-        {navItems.map((item) => (
-          <Link
-            key={item.path}
-            to={item.path}
-            className="text-lg font-medium text-gray-600 hover:text-gray-900"
+        <div className="wrap header-row">
+          <Logo dark={dark} />
+          <nav
+            ref={navigation}
+            id="site-nav"
+            aria-label="Main"
+            className={open ? 'expanded' : ''}
+            onClick={() => setOpen(false)}
           >
-            {item.label}
-          </Link>
-        ))}
-        <Link to="/contact" className="text-lg font-medium text-gray-900 mt-2">
-          Contact Us
-        </Link>
-      </div>
-    </nav>
+            {links.map(([url, text]) => (
+              <NavLink key={url} to={url}>
+                {text}
+              </NavLink>
+            ))}
+            <a href="/support/">Support</a>
+            <Link className="mobile-contact" to="/contact">
+              Contact us <ArrowUpRight size={17} />
+            </Link>
+          </nav>
+          <div className="nav-actions">
+            <button className="icon-action theme-toggle" aria-label={label} title={label} onClick={toggle}>
+              {dark ? <Sun /> : <Moon />}
+            </button>
+            <Link className="button button-outline contact-link" to="/contact">
+              Contact us <ArrowUpRight />
+            </Link>
+            <button
+              ref={trigger}
+              className="icon-action menu-toggle"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              aria-controls="site-nav"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+      </header>
+      <main tabIndex={-1}>{children}</main>
+      <footer className="wrap site-footer">
+        <div className="footer-row">
+          <Logo dark={dark} />
+          <span className="location">Hong Kong</span>
+          <nav aria-label="Footer">
+            <Link to="/about">About</Link>
+            <Link to="/how-we-work">How we work</Link>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy policy</a>
+          </nav>
+          <a className="text-link" href="mailto:contactus@edgevix.com">
+            contactus@edgevix.com <ArrowUpRight />
+          </a>
+        </div>
+        <div className="footer-base">
+          <span>© {new Date().getFullYear()} Edgevix Technology Limited</span>
+          <button onClick={top}>
+            Back to top <ArrowUp size={15} />
+          </button>
+        </div>
+      </footer>
+    </>
   );
-};
-
-const Footer = () => (
-  <footer className="bg-white border-t border-gray-100 py-20 mt-20">
-    <div className="max-w-7xl mx-auto px-6">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-        <div className="md:col-span-1">
-          <Link to="/" className="mb-6 inline-block">
-            <Logo size="sm" showText={true} />
-          </Link>
-          <p className="text-sm text-gray-500 leading-relaxed">
-            Systems built on the edge of possibility. <br />
-            Engineered for clarity, execution, and long-term value.
-          </p>
-        </div>
-
-        <div>
-          <h4 className="text-sm font-semibold text-gray-900 mb-6 uppercase tracking-wider">Company</h4>
-          <ul className="space-y-4">
-            <li><Link to="/about" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">About</Link></li>
-            <li><Link to="/how-we-work" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">How We Work</Link></li>
-            <li><Link to="/contact" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">Contact</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-sm font-semibold text-gray-900 mb-6 uppercase tracking-wider">What We Build</h4>
-          <ul className="space-y-4">
-            <li><Link to="/solutions" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">Services / Solutions</Link></li>
-            <li><Link to="/how-we-work" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">How We Work</Link></li>
-            <li><Link to="/about" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">About</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-sm font-semibold text-gray-900 mb-6 uppercase tracking-wider">Connect</h4>
-          <ul className="space-y-4">
-             <li><span className="text-sm text-gray-400">LinkedIn (Coming soon)</span></li>
-             <li><span className="text-sm text-gray-400">Twitter (Coming soon)</span></li>
-             <li><a href="mailto:contactus@edgevix.com" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">contactus@edgevix.com</a></li>
-          </ul>
-        </div>
-      </div>
-      <div className="mt-20 pt-8 border-t border-gray-50 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-xs text-gray-400">© {new Date().getFullYear()} Edgevix Systems. All rights reserved.</p>
-        <div className="flex gap-6">
-          <a href="/privacy" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">Privacy Policy</a>
-          <a href="/support" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">Support</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-);
-
-export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  return (
-    <div className="min-h-screen bg-gray-50 relative overflow-hidden">
-      {/* Global Background Elements - Subtle Orbs */}
-      <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-gray-200/40 rounded-full blur-[120px] mix-blend-multiply opacity-70 animate-blob"></div>
-        <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-slate-200/40 rounded-full blur-[120px] mix-blend-multiply opacity-70 animate-blob animation-delay-2000"></div>
-        <div className="absolute bottom-[-20%] left-[20%] w-[600px] h-[600px] bg-gray-100/50 rounded-full blur-[120px] mix-blend-multiply opacity-70 animate-blob animation-delay-4000"></div>
-      </div>
-      <Navbar />
-      <main className="pt-24 min-h-[calc(100vh-400px)]">
-        {children}
-      </main>
-      <Footer />
-    </div>
-  );
-};
+}
