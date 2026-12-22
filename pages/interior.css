@@ -216,6 +216,24 @@
 }
 
 .inner-address > * { gap: 13px; }
+
+.inner-address .inner-location {
+  align-items: flex-start;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.inner-location svg { flex: none; }
+.inner-location strong { color: var(--ink); font-weight: 600; }
+
+.inner-location-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: .875rem;
+  font-weight: 500;
+}
+
 .inner-mailto .button { margin-top: 26px; }
 .inner-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 21px; }
 

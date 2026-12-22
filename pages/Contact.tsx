@@ -101,7 +101,15 @@ export default function Contact() {
           <a href={`mailto:${email}`}>
             <Mail size={21} aria-hidden="true" />{email}
           </a>
-          <span><MapPin size={21} aria-hidden="true" />Kwun Tong, Hong Kong</span>
+          <div className="inner-location">
+            <MapPin size={21} aria-hidden="true" />
+            <div>
+              <span className="inner-location-label">Contact Address</span>
+              <strong>Edgevix Technology Limited</strong><br />
+              Room D33, 10/F, 52 Hung To Road<br />
+              Kwun Tong, Kowloon, Hong Kong
+            </div>
+          </div>
         </address>
         {formEnabled && (
           <a className="inner-link" href="/support/">
