@@ -17,3 +17,5 @@ Product descriptions live in `pages/Products.tsx`. The current experiment has no
 ## Publishing
 
 Build outside the active web root. Back up the existing static files, keep separately managed subdirectories and prior hashed assets, then publish the new assets before switching HTML entry points. Keep existing API routes unchanged. Shared static images and styles have long cache lifetimes, so use new filenames for future revisions. Check both domains and test desktop, mobile, keyboard navigation and reduced motion.
+
+The site uses the Nginx snippet in `deploy/nginx/edgevix-static-compression.conf` inside its static file locations. It compresses JavaScript and CSS for browsers that accept gzip. To check a release, request a built JavaScript asset with `Accept-Encoding: gzip` and verify the response advertises `Content-Encoding: gzip` and `Vary: Accept-Encoding`.
